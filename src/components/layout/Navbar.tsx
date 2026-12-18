@@ -1,15 +1,24 @@
+import { useActiveSection } from '../../hooks/useActiveSection'
+
 const LINKS = [
-  { href: '#demo', label: 'Demo', hideOnMobile: true },
-  { href: '#work', label: 'Work', hideOnMobile: true },
-  { href: '#contact', label: 'Contact', hideOnMobile: false },
-]
+  { id: 'projects', label: 'Projects' },
+  { id: 'demo', label: 'Demo' },
+  { id: 'work', label: 'Career' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+] as const
+
+const IDS = LINKS.map((l) => l.id)
 
 export function Navbar() {
+  const active = useActiveSection(IDS)
   return (
     <nav className="nav" aria-label="Primary">
-      <a href="#top">Ananya</a>
+      <a href="#top" className="brand">Ananya</a>
       {LINKS.map((l) => (
-        <a key={l.href} href={l.href} className={l.hideOnMobile ? 'x' : undefined}>{l.label}</a>
+        <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'on' : undefined} aria-current={active === l.id ? 'true' : undefined}>
+          {l.label}
+        </a>
       ))}
     </nav>
   )

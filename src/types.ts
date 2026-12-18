@@ -1,8 +1,8 @@
-export interface Job {
+export interface CareerEntry {
   company: string
   role: string
   period: string
-  highlights: string[]
+  focus: string
 }
 
 export interface Task {
@@ -10,4 +10,20 @@ export interface Task {
   title: string
   due: string
   owner: string
+}
+
+export interface Project {
+  title: string
+  company: string
+  period: string
+  summary: string
+  metric?: { value: string; label: string }
+  highlights: string[]
+  stack: string[]
+}
+
+export interface SkillGroup {
+  title: string
+  items: string[]
+  span?: 2 | 3 | 6
 }
